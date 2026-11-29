@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/contracts/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"sea_star"
+display_name = "Sea star"
+start_count = 2
+speed = 25.0
+feeds = 1
+hunger_seconds = 45.0
+sense_radius = 120.0
+blocked_by_rocks = true
+body_radius = 18.0
+body = 2
+color = Color(0.78, 0.294, 0.545, 1)
+spawn_center = Vector2(1040, 560)
+spawn_spread = 50.0

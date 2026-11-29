@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/contracts/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"hermit_crab"
+display_name = "Hermit crab"
+start_count = 3
+speed = 90.0
+feeds = 1
+hunger_seconds = 30.0
+sense_radius = 200.0
+blocked_by_rocks = true
+body_radius = 16.0
+body = 1
+color = Color(0.878, 0.376, 0.227, 1)
+spawn_center = Vector2(280, 520)
+spawn_spread = 70.0
