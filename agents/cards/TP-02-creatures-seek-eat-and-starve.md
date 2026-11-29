@@ -1,0 +1,10 @@
+task: TP-02 Creatures seek food, eat, and starve   maker: creatures   folders: game/creatures/
+reads: design/gdd.md ("Core loop", "Creatures", "Food"), agents/conventions.md, game/contracts/
+needs: main
+done when: `Scenes.CREATURE` is a `CharacterBody2D` scene whose root script has `setup(data: CreatureData, rules: PoolRules)`; a creature's hunger starts full and drains to empty over `hunger_seconds`, emitting `Events.hunger_changed` as it moves; it moves toward the nearest pellet in `Food.GROUP` within `sense_radius` whose stage matches its `feeds`, ignores the others, and wanders slowly when nothing is in range; when its edge is within `rules.eat_reach` of a pellet it calls `try_eat` and, on true, refills hunger by `rules.meal_fraction`, capped at full; at empty hunger it emits `Events.creature_starved` once, fades out, and frees itself; its collision layer is `Layers.CREATURES` and its mask is `Layers.WALLS`, plus `Layers.ROCKS` only when `blocked_by_rocks`; it draws itself with `BodyArt.draw` facing its motion; no species id appears in code; GUT tests in `game/creatures/tests/` cover each of these with `CreatureData.new()` and a stub pellet of the tests' own (seek the matching stage, ignore the other, eat and refill with the cap, drain to starved once, the collision masks); a screenshot of a preview scene `game/creatures/preview.tscn` showing one of each body over the deep water colour is taken and looked at; `game/creatures/README.md`'s Reference lists `setup`, the signals it emits, and the scene path; a full `tools/check.sh` ends `check: PASS`.
+size: M
+model: sonnet   effort: medium
+
+## Notes
+
+Content's species files don't exist on main yet (TP-01 runs beside this card), so tests and the preview build their own `CreatureData`. Wander speed, how often a wanderer picks a new point, and the fade time aren't in the data yet: use named consts and list them in `tunables_needed`. Emit `hunger_changed` when the fraction has moved by at least 0.01 since the last emit, and on every meal.

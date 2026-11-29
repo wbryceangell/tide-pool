@@ -1,0 +1,10 @@
+task: TP-03 The HUD and the results screen   maker: ui   folders: game/ui/
+reads: design/gdd.md ("Screens and HUD", "Tide and run length", "Art and audio"), agents/conventions.md, game/contracts/
+needs: main
+done when: `Scenes.HUD` is a `CanvasLayer` scene that, from `Events` signals alone, draws the tide bar across the top filling left to right with `tide_changed`; the ready pellets as 5 dots at the bottom left (filled for ready, hollow for spent) from `food_ready_changed`; a species row at the top right with each species' `BodyArt` icon and living count from `species_count_changed`, whose icon flashes red while any member of that species is below `low_hunger_fraction` (tracked from `hunger_changed`, a starved creature dropping out); and on `run_ended` an overlay with "The tide returns" when won or "The pool went quiet" when lost, each species' survivors, and "Click to play again", hidden again on `run_started`; the HUD loads its species from every .tres in `Scenes.CREATURE_DIR` and its rules from `Scenes.RULES` when it enters the tree, and has `set_species(list: Array[CreatureData], rules: PoolRules)` for tests and the preview; no species id appears in code; GUT tests in `game/ui/tests/` emit the signals and check the bar's fill, the dots, the counts, the flash on and off, and both overlay texts and its hiding; a screenshot of a preview scene `game/ui/preview.tscn` with sample species and the bar half full is taken and looked at, and one with the lost overlay; `game/ui/README.md`'s Reference lists the scene, `set_species`, and the signals it reads; a full `tools/check.sh` ends `check: PASS`.
+size: M
+model: sonnet   effort: medium
+
+## Notes
+
+Content's files don't exist on main yet (TP-01 runs beside this card): when `Scenes.CREATURE_DIR` is empty or `Scenes.RULES` is missing, the HUD shows no species row and uses `PoolRules.new()`, with no error. Use Godot's default font. Text is the pellet colour (`f4ecd6`) on a dark translucent panel; the tide bar fills with the shallow water colour. The HUD takes no mouse input (`mouse_filter` ignore on every Control), so clicks reach the pool.
