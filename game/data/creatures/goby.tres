@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/contracts/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+species = &"goby"
+display_name = "Goby"
+start_count = 4
+speed = 220.0
+feeds = 0
+hunger_seconds = 20.0
+sense_radius = 300.0
+blocked_by_rocks = false
+body_radius = 10.0
+body = 0
+color = Color(0.949, 0.757, 0.306, 1)
+spawn_center = Vector2(640, 300)
+spawn_spread = 150.0

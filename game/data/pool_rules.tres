@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PoolRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/contracts/pool_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+run_seconds = 90.0
+wash_in_seconds = 10.0
+pellet_max = 5
+pellet_refill_seconds = 2.0
+sink_seconds = 3.0
+rot_seconds = 10.0
+meal_fraction = 0.6
+low_hunger_fraction = 0.25
+eat_reach = 8.0
+deep_water = Color(0.1137255, 0.3058824, 0.3725490, 1)
+shallow_water = Color(0.2470588, 0.5607843, 0.6039216, 1)
+rock = Color(0.3568627, 0.3215686, 0.2862745, 1)
+pellet = Color(0.9568627, 0.9254902, 0.8392157, 1)
