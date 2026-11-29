@@ -1,1 +1,7 @@
 date,workflow,agent,label,type,model,effort,turns,input_tokens,cache_read_tokens,cache_write_tokens,output_tokens,total_tokens,cost_usd,started,ended,minutes
+2026-11-29,wf_9cf39a7c-3bf,a660d3aa18d1e90f1,TP-01,maker,claude-haiku-5-5,low,10,20,211498,34017,13139,258674,0.01,2026-11-29T00:24:08.859Z,2026-11-29T00:26:14.538Z,2.1
+2026-11-29,wf_9cf39a7c-3bf,aaeb58ab1c70d9ba3,TP-02,maker,claude-sonnet-5-5,medium,9,18,195857,34710,14168,244753,0.27,2026-11-29T00:24:09.991Z,2026-11-29T00:26:04.502Z,1.9
+2026-11-29,wf_9cf39a7c-3bf,aad1706d0759a537d,TP-03,maker,claude-sonnet-5-5,medium,11,22,287163,33429,17178,337792,0.31,2026-11-29T00:24:11.185Z,2026-11-29T00:27:52.500Z,3.7
+2026-11-29,wf_9cf39a7c-3bf,a54a2fbc23ef121b5,integrator:Merge 1,maker,claude-opus-5-5,medium,6,12,61005,16190,2343,79550,0.11,2026-11-29T00:27:53.100Z,2026-11-29T00:28:57.343Z,1.1
+2026-11-29,wf_9cf39a7c-3bf,a45ea8fb2c9739068,TP-04,maker,claude-sonnet-5-5,medium,11,22,304469,40885,19615,364991,0.36,2026-11-29T00:28:58.496Z,2026-11-29T00:32:16.219Z,3.3
+2026-11-29,wf_9cf39a7c-3bf,ac5db052855d33a8b,integrator:Merge 2,maker,claude-opus-5-5,medium,6,12,67374,9298,1774,78458,0.08,2026-11-29T00:32:16.778Z,2026-11-29T00:33:17.528Z,1.0
